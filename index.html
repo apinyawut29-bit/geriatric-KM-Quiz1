@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>แบบทดสอบเภสัชบำบัดผู้สูงอายุ</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f5ede2;font-family:'Sarabun','Segoe UI',sans-serif;color:#2b2320;min-height:100vh;}
+#root{max-width:820px;margin:0 auto;padding:16px 12px 40px;}
+:root{--m:#8a0c28;--g:#c9a84c;--cream:#fdf8f1;--line:#e7d9c9;--green:#2e7d32;--red:#c62828;}
+.card{background:var(--cream);border:1.5px solid var(--line);border-radius:16px;padding:26px 22px;box-shadow:0 3px 14px rgba(138,12,40,.07);margin-bottom:14px;}
+.hdr{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--m);padding-bottom:12px;margin-bottom:18px;}
+.hdr-icon{width:42px;height:42px;background:var(--m);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+h1{font-size:20px;font-weight:800;color:var(--m);line-height:1.3;}
+.sub{font-size:13px;color:#7a6a5d;margin-top:3px;}
+label{display:block;font-size:13.5px;font-weight:700;color:#5a3a2b;margin-bottom:5px;}
+input[type=text],input[type=password],select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit;background:#fff;outline:none;}
+input:focus,select:focus{border-color:var(--m);}
+.field{margin-bottom:16px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:520px){.row2{grid-template-columns:1fr;}}
+.btn{background:var(--m);color:#fff;border:none;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700;cursor:pointer;width:100%;letter-spacing:.3px;}
+.btn:hover{background:#6c0920;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn-sec{background:#fff;color:var(--m);border:2px solid var(--m);}
+.btn-sec:hover{background:#fbeef1;}
+.progress-wrap{height:9px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--m),var(--g));border-radius:8px;transition:width .3s;}
+.prog-txt{display:flex;justify-content:space-between;font-size:12px;color:#9a7a6a;margin-bottom:5px;}
+.qblock{margin-bottom:22px;padding-bottom:20px;border-bottom:1.5px solid var(--line);}
+.qblock:last-child{border-bottom:none;}
+.qhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.qnum{background:var(--m);color:#fff;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.qtxt{font-size:15px;font-weight:600;line-height:1.5;}
+.opt{display:flex;align-items:flex-start;gap:9px;margin:7px 0 0 38px;padding:10px 13px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;font-size:14.5px;line-height:1.45;transition:border-color .15s,background .15s;}
+.opt:hover{border-color:var(--m);}
+.opt.sel{border-color:var(--m);background:#fbeef1;}
+.opt.ok{border-color:var(--green);background:#e9f7ec;}
+.opt.ng{border-color:var(--red);background:#fbeae8;}
+.opt-lbl{font-weight:700;color:var(--m);flex-shrink:0;}
+.sect-ttl{font-size:16px;font-weight:800;color:var(--m);margin:22px 0 12px;padding:8px 14px;background:#fbeef1;border-left:4px solid var(--m);border-radius:4px;}
+.match-row{display:flex;gap:10px;align-items:flex-start;margin:9px 0 0 38px;flex-wrap:wrap;}
+.match-L{flex:1;min-width:120px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:14px;line-height:1.4;}
+.match-R{flex:2;min-width:160px;}
+.match-R select{font-size:13.5px;}
+.match-row.ok .match-L{border-color:var(--green);background:#e9f7ec;}
+.match-row.ng .match-L{border-color:var(--red);background:#fbeae8;}
+.ans-hint{font-size:12px;color:var(--green);margin-top:5px;margin-left:38px;}
+.result-score{text-align:center;padding:24px 0 16px;}
+.big-pct{font-size:64px;font-weight:900;color:var(--m);line-height:1;}
+.big-sub{color:#7a6a5d;font-size:15px;margin-top:6px;}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;background:#f3e6d6;color:#7a3b1d;margin:6px 4px;}
+.grade-A{background:#e9f7ec;color:#1b5e20;}
+.grade-B{background:#e3f2fd;color:#0d47a1;}
+.grade-C{background:#fff8e1;color:#f57f17;}
+.grade-D{background:#fbeae8;color:#b71c1c;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#f3e6d6;font-weight:700;}
+tr:nth-child(even) td{background:#fdf8f4;}
+.link{color:var(--m);font-size:13px;cursor:pointer;text-decoration:underline;display:block;text-align:right;margin-top:14px;}
+.alert{background:#fbeef1;border:1.5px solid #e8a0b0;border-radius:9px;padding:11px 14px;font-size:13.5px;color:#7c0b25;margin-bottom:14px;}
+.ft-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;}
+.ft-full{background:#e3f2fd;color:#0d47a1;}
+.ft-part{background:#fff8e1;color:#e65100;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
+
+/* ===================== DATA ===================== */
+const MCQ=[
+/* เภสัชจลนศาสตร์ */
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"การเปลี่ยนแปลงทางเภสัชจลนศาสตร์ในผู้สูงอายุครอบคลุมกระบวนการใดบ้าง?",
+ o:["การดูดซึม การกระจาย การเปลี่ยนแปลง และการขจัดยา","เฉพาะการดูดซึมและการขจัดยาเท่านั้น","การดูดซึมและการกระจายยาเท่านั้น","เฉพาะการเปลี่ยนแปลงยาที่ตับเท่านั้น"],c:0},
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"ในผู้สูงอายุ มวลของตับลดลงประมาณร้อยละเท่าใด เมื่อเปรียบเทียบระหว่างอายุ 25 ปี กับ 65 ปี?",
+ o:["ร้อยละ 10","ร้อยละ 20","ร้อยละ 40","ร้อยละ 60"],c:2},
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"สมการใดที่แนะนำให้ใช้ประเมินการทำงานของไตเพื่อปรับขนาดยาในผู้สูงอายุ?",
+ o:["MDRD","CKD-EPI","Cockcroft-Gault","Schwartz"],c:2},
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"ในผู้สูงอายุที่มีมวลกล้ามเนื้อลดลง ควรใช้น้ำหนักชนิดใดในการคำนวณ Cockcroft-Gault?",
+ o:["Actual body weight (ABW)","Ideal body weight (IBW)","Lean body weight (LBW)","Adjusted body weight (AdjBW)"],c:2},
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"การลดลงของปริมาณเลือดที่ไหลเวียนไปที่ไตในผู้สูงอายุมีผลอย่างไร?",
+ o:["ยาถูกขจัดออกเร็วขึ้น ครึ่งชีวิตสั้นลง","ยาถูกขจัดออกช้าลง ครึ่งชีวิตนานขึ้น เสี่ยงสะสมในร่างกาย","ไม่มีผลต่อการขจัดยาใดๆ","ยาถูกดูดซึมได้เพิ่มมากขึ้น"],c:1},
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"ผู้สูงอายุตอบสนองต่อยากลุ่ม Beta-blockers ลดลงเนื่องจากสาเหตุใดเป็นหลัก?",
+ o:["ยาถูกดูดซึมได้น้อยลง","การเปลี่ยนแปลงความไวของ Beta adrenergic receptor","การทำงานของตับที่เพิ่มขึ้น","ค่า pH ในกระเพาะอาหารสูงขึ้น"],c:1},
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"ยาชนิดใดต่อไปนี้ถูกขจัดออกจากร่างกายทางไตเป็นหลัก จากตารางที่ 1 ในตำรา?",
+ o:["Amiodarone","Digoxin","Metoprolol","Propofol"],c:1},
+{sec:"เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในผู้สูงอายุ",
+ q:"การเปลี่ยนแปลงยาใน Phase I คือกระบวนการใด?",
+ o:["Conjugation กับ glucuronic acid","Oxidation, reduction หรือ hydrolysis ทำให้ยามีขั้วมากขึ้น","การจับกับ albumin ในเลือด","การขับออกทางท่อไต"],c:1},
+/* Polypharmacy */
+{sec:"Polypharmacy และการใช้ยาในผู้สูงอายุ",
+ q:"British Geriatrics Society กำหนดนิยาม Polypharmacy ว่าคือการได้รับยามากกว่ากี่รายการ?",
+ o:["มากกว่า 3 รายการ","มากกว่า 5 รายการ","มากกว่า 7 รายการ","มากกว่า 10 รายการ"],c:1},
+{sec:"Polypharmacy และการใช้ยาในผู้สูงอายุ",
+ q:"ปัญหาที่เกิดจาก Polypharmacy ในผู้สูงอายุ ได้แก่ข้อใดต่อไปนี้?",
+ o:["ต้นทุนการรักษาลดลงและผลลัพธ์การรักษาดีขึ้น","เหตุการณ์ไม่พึงประสงค์จากยา อันตรกิริยาระหว่างยา และความไม่ร่วมมือในการใช้ยา","เกิด Geriatric syndromes น้อยลง","Functional status ดีขึ้น"],c:1},
+{sec:"Polypharmacy และการใช้ยาในผู้สูงอายุ",
+ q:"ปัจจัยใดต่อไปนี้ไม่ใช่ปัจจัยที่สัมพันธ์กับการเกิดอาการไม่พึงประสงค์จากยาในผู้สูงอายุ?",
+ o:["การได้รับยามากกว่า 4 รายการ","การมี Active medical problem มากกว่า 4 ปัญหา","การรับประทานยา 1 มื้อต่อวัน","การเข้ารับการรักษาในโรงพยาบาลนานกว่า 14 วัน"],c:2},
+{sec:"Polypharmacy และการใช้ยาในผู้สูงอายุ",
+ q:"อาการและอาการแสดงของอาการไม่พึงประสงค์จากยาในผู้สูงอายุ มักมีลักษณะอย่างไร?",
+ o:["จำเพาะต่อยาแต่ละชนิดชัดเจน วินิจฉัยได้ง่าย","ไม่จำเพาะ เช่น อ่อนเพลีย สับสน เวียนศีรษะ","รุนแรงน้อยกว่าในประชากรทั่วไปเสมอ","หายได้เร็วเมื่อหยุดยา"],c:1},
+/* Non-adherence */
+{sec:"Polypharmacy และการใช้ยาในผู้สูงอายุ",
+ q:"ปัจจัยใดต่อไปนี้ไม่ส่งผลกระทบต่อความร่วมมือในการใช้ยาของผู้สูงอายุ?",
+ o:["โรคเรื้อรังตั้งแต่ 3 โรคขึ้นไป","ได้รับยามากกว่า 5 รายการ","การใช้บรรจุภัณฑ์แบบ Child-resistant","การอาศัยอยู่ร่วมกับสมาชิกในครอบครัวจำนวนมาก"],c:3},
+{sec:"Polypharmacy และการใช้ยาในผู้สูงอายุ",
+ q:"จำนวนครั้งการรับประทานยาต่อวันเท่าใดที่ถือว่าเป็นปัจจัยลดความร่วมมือในการใช้ยา?",
+ o:["มากกว่า 6 ครั้งต่อวัน","มากกว่า 12 ครั้งต่อวัน","มากกว่า 3 ครั้งต่อวัน","มากกว่า 8 ครั้งต่อวัน"],c:1},
+/* บรรจุภัณฑ์ */
+{sec:"บรรจุภัณฑ์และรูปแบบยาสำหรับผู้สูงอายุ",
+ q:"บรรจุภัณฑ์ชนิด Bubble packs อาจไม่เหมาะกับผู้สูงอายุ เพราะเหตุใด?",
+ o:["ราคาแพงเกินไป","ความเสื่อมของระบบร่างกายส่งผลต่อความสามารถในการกดดันยาออกจากแผง","ยาอาจหมดอายุเร็วกว่าปกติ","ไม่มีข้อมูลขนาดยาบนบรรจุภัณฑ์"],c:1},
+{sec:"บรรจุภัณฑ์และรูปแบบยาสำหรับผู้สูงอายุ",
+ q:"ยาเม็ดรูปร่างใดเคลื่อนผ่านทางเดินอาหารได้ดีที่สุดในผู้สูงอายุ?",
+ o:["ทรงกลมขนาดใหญ่","วงรีขนาดเล็กที่มีความหนาแน่นสูง","สี่เหลี่ยมขนาดใหญ่","กลมแบนขนาดเล็ก"],c:1},
+{sec:"บรรจุภัณฑ์และรูปแบบยาสำหรับผู้สูงอายุ",
+ q:"ข้อใดคือข้อมูลที่ควรอยู่บนฉลากยาสำหรับผู้สูงอายุ เพื่อป้องกันการใช้ยาสลับกับผู้ที่อาศัยร่วมกัน?",
+ o:["ราคายา","ชื่อผู้ป่วย","วันที่ผลิต","ชื่อผู้ผลิต"],c:1},
+{sec:"บรรจุภัณฑ์และรูปแบบยาสำหรับผู้สูงอายุ",
+ q:"ในการบริหารยาพ่นสูด (MDI) สำหรับผู้สูงอายุ ควรพิจารณาใช้อุปกรณ์เสริมใดเพื่อช่วยเพิ่มประสิทธิภาพ?",
+ o:["Nebulizer เท่านั้น","Spacer (กระบอกพ่นยา)","อุปกรณ์ตัดยาเม็ด","ช้อนตวงยา"],c:1},
+/* เกณฑ์ประเมินยา */
+{sec:"เกณฑ์การประเมินความเหมาะสมของยาในผู้สูงอายุ",
+ q:"เกณฑ์ Beers criteria ฉบับแรกถูกจัดทำขึ้นเมื่อปี พ.ศ. ใด?",
+ o:["2525 (ค.ศ. 1982)","2534 (ค.ศ. 1991)","2540 (ค.ศ. 1997)","2546 (ค.ศ. 2003)"],c:1},
+{sec:"เกณฑ์การประเมินความเหมาะสมของยาในผู้สูงอายุ",
+ q:"Beers Criteria 2015 มีการเพิ่มเติมส่วนใดจาก Beers Criteria 2012?",
+ o:["เพิ่มรายการยาต้านแบคทีเรียชนิดใหม่","เพิ่มข้อมูลยาที่ต้องปรับขนาดตามไตและข้อมูลคู่อันตรกิริยาระหว่างยา","ลดจำนวน PIMs จาก 34 เหลือ 20 รายการ","เพิ่มเกณฑ์สำหรับผู้สูงอายุอายุน้อยกว่า 65 ปี"],c:1},
+{sec:"เกณฑ์การประเมินความเหมาะสมของยาในผู้สูงอายุ",
+ q:"STOPP criteria ฉบับที่ 2 (ปี 2558) ประกอบด้วยเกณฑ์ STOPP และ START กี่เกณฑ์?",
+ o:["STOPP 50, START 20","STOPP 80, START 34","STOPP 60, START 30","STOPP 100, START 50"],c:1},
+{sec:"เกณฑ์การประเมินความเหมาะสมของยาในผู้สูงอายุ",
+ q:"เกณฑ์การใช้ยาในผู้สูงอายุไทย พ.ศ. 2551 ถูกพัฒนาขึ้นด้วยวิธีการใด?",
+ o:["Randomized controlled trial","Systematic review","Delphi 3 รอบ จากผู้เชี่ยวชาญ 17 ราย","Meta-analysis"],c:2},
+{sec:"เกณฑ์การประเมินความเหมาะสมของยาในผู้สูงอายุ",
+ q:"เกณฑ์ที่มีตัววัดชัดเจน (Explicit criteria) มีข้อดีสำคัญคือข้อใด?",
+ o:["ประเมินตามข้อมูลเฉพาะบุคคลได้ดีที่สุด","ทำซ้ำได้ง่าย นำไปใช้ได้อย่างกว้างขวาง","ไม่ต้องผ่านการประเมินจากผู้เชี่ยวชาญ","ครอบคลุมยาทุกชนิดโดยไม่มีข้อยกเว้น"],c:1},
+{sec:"เกณฑ์การประเมินความเหมาะสมของยาในผู้สูงอายุ",
+ q:"Beers Criteria มีข้อจำกัดสำคัญข้อใด?",
+ o:["ใช้ได้กับทุกกลุ่มประชากร รวมถึง palliative care","สามารถประยุกต์ใช้ได้กับผู้สูงอายุทั่วไปอายุ ≥ 65 ปี แต่ไม่รวมกลุ่ม palliative และ hospice care","ไม่มีการระบุรายชื่อยาที่ควรหลีกเลี่ยงอย่างชัดเจน","ใช้ได้เฉพาะในสหรัฐอเมริกาเท่านั้น"],c:1},
+/* ยาที่ควรหลีกเลี่ยง - Anticholinergic */
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"เหตุผลหลักที่ First-generation antihistamines ควรหลีกเลี่ยงในผู้สูงอายุคืออะไร?",
+ o:["ราคาแพง ไม่คุ้มค่า","มีฤทธิ์ Anticholinergic สูง เพิ่มความเสี่ยงสับสน ปากแห้ง ท้องผูก ตาพร่า","ยาถูกดูดซึมไม่ดีในผู้สูงอายุ","ทำให้เกิดภาวะโพแทสเซียมสูงในเลือด"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"ยากลุ่ม Anticholinergic ที่ใช้เป็น Antiparkinsonian agents เช่น Benztropine, Trihexyphenidyl ควรหลีกเลี่ยงเพราะเหตุใด?",
+ o:["มีประสิทธิภาพสูงกว่ายาอื่น","เพิ่มโอกาสเกิดอาการ Anticholinergic และมียาอื่นที่มีประสิทธิภาพดีกว่าสำหรับรักษาพาร์กินสัน","ทำให้ขนาดยาเกินได้ง่าย","ยาออกฤทธิ์เร็วเกินไป"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Cholinesterase inhibitors (Donepezil, Galantamine, Rivastigmine) ควรหลีกเลี่ยงตาม STOPP criteria ในกรณีใด?",
+ o:["ผู้ป่วยที่มีการทำงานของตับบกพร่อง","ผู้ป่วยที่มีภาวะหัวใจเต้นช้ากว่า 60 ครั้งต่อนาที, Heart block, Unexplained syncope","ผู้ป่วยที่มี eGFR < 30 mL/min","ผู้ป่วยที่มีโรคปอดอุดกั้นเรื้อรัง"],c:1},
+/* Cardiovascular */
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"เหตุผลใดที่ Peripheral alpha-1 blockers (Doxazosin, Prazosin, Terazosin) ไม่แนะนำสำหรับการรักษาความดันโลหิตสูงในผู้สูงอายุ?",
+ o:["ราคาแพงเกินไป","มีความเสี่ยงสูงต่อการเกิด Orthostatic hypotension และมียาอื่นที่ดีกว่า","ยาถูกดูดซึมไม่ดี","ทำให้เกิดภาวะไตวายเฉียบพลัน"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"ตาม STOPP criteria Digoxin ไม่ควรใช้เป็นทางเลือกแรกในการรักษา AF เนื่องจากเหตุใด?",
+ o:["ยามีราคาแพง","การใช้ยาอาจสัมพันธ์กับการเสียชีวิตที่เพิ่มขึ้น และมียาชนิดอื่นที่ดีกว่า","ยาไม่ออกฤทธิ์ในผู้สูงอายุ","ยาทำให้เกิดภาวะ Hypokalemia รุนแรง"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Amiodarone ตาม Beers criteria ควรหลีกเลี่ยงการใช้เพื่อวัตถุประสงค์ใด?",
+ o:["ควรหลีกเลี่ยงทุกกรณี ห้ามใช้เด็ดขาด","ควรหลีกเลี่ยงเพื่อควบคุมอัตราการเต้นของหัวใจใน AF เป็นทางเลือกแรก","ควรหลีกเลี่ยงเฉพาะในผู้ที่มีโรคตับ","ควรหลีกเลี่ยงเฉพาะในผู้ที่มีโรคไต"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"ขนาด Digoxin ที่ผู้สูงอายุไม่ควรได้รับเกิน ตาม Beers/STOPP criteria คือเท่าใด?",
+ o:["0.25 mg/วัน","0.125 mg/วัน","0.5 mg/วัน","0.0625 mg/วัน"],c:1},
+/* CNS */
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"เหตุผลหลักที่ TCAs (Amitriptyline, Imipramine, Clomipramine) ควรหลีกเลี่ยงในผู้สูงอายุคืออะไร?",
+ o:["ยาไม่มีประสิทธิภาพในผู้สูงอายุ","มีฤทธิ์ต้านโคลิเนอร์จิกสูง ระงับประสาท และทำให้เกิด Orthostatic hypotension","ยาแพงมากและหายาก","ยาต้องฉีดเท่านั้น"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"SSRI ควรหลีกเลี่ยงในผู้สูงอายุที่มีภาวะใด?",
+ o:["ภาวะเบาหวาน","ภาวะ Hyponatremia (ระดับโซเดียมในเลือดต่ำกว่า 130 mmol/L)","ภาวะความดันโลหิตสูง","ภาวะ Hyperkalemia"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Antipsychotics ทั้ง First-generation และ Second-generation ตาม Beers criteria มีความเสี่ยงอะไรในผู้สูงอายุที่เป็นโรคสมองเสื่อม?",
+ o:["เพิ่มการรับรู้และลดอาการสับสน","เพิ่มอัตราการเสียชีวิตและเพิ่มความเสี่ยงต่อโรคหลอดเลือดสมอง","ลดความเสี่ยงต่อการล้มหกล้ม","ไม่มีความเสี่ยงใดๆ"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Benzodiazepines กลุ่มใดตาม Beers criteria อาจมีข้อบ่งใช้ในกรณีของโรคลมชัก อาการถอนยา และวิตกกังวลรุนแรง?",
+ o:["Short-acting เช่น Alprazolam, Lorazepam","Long-acting เช่น Diazepam, Clonazepam, Chlordiazepoxide","ทั้ง Short และ Long-acting ห้ามใช้ทุกกรณี","Non-benzodiazepine hypnotics เช่น Zolpidem"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Benzodiazepines ตาม STOPP criteria ควรหลีกเลี่ยงการใช้ยานานเกินกี่สัปดาห์?",
+ o:["2 สัปดาห์","4 สัปดาห์","8 สัปดาห์","12 สัปดาห์"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Nonbenzodiazepine hypnotics (Zolpidem, Eszopiclone, Zaleplon) มีความเสี่ยงใดในผู้สูงอายุ?",
+ o:["เสี่ยงต่อการติดเชื้อทางเดินหายใจ","เสี่ยงต่อภาวะหลงลืม ล้ม กระดูกหัก และการรับรู้ลดลง","เสี่ยงต่อภาวะไตวายเฉียบพลัน","เสี่ยงต่อภาวะโซเดียมสูงในเลือด"],c:1},
+/* Endocrine */
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"ยากลุ่ม Sulfonylureas ชนิดออกฤทธิ์ยาว เช่น Glyburide (Glibenclamide), Glimepiride ควรหลีกเลี่ยงในผู้สูงอายุเพราะเหตุใด?",
+ o:["ยาดูดซึมช้าเกินไป","มีความเสี่ยงสูงต่อการเกิดภาวะน้ำตาลในเลือดต่ำและ Chlorpropamide มีครึ่งชีวิตนานขึ้นในผู้สูงอายุ","ยามีราคาแพงมาก","ยาทำให้น้ำหนักลดอย่างรวดเร็ว"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Metformin ควรหลีกเลี่ยงในกรณีที่ค่าการทำงานของไตเป็นอย่างไร?",
+ o:["eGFR < 60 mL/min/1.73m²","eGFR < 45 mL/min/1.73m²","eGFR < 30 mL/min/1.73m²","eGFR < 15 mL/min/1.73m²"],c:2},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Estrogen ชนิดรับประทานและแผ่นแปะ ตาม Beers criteria ควรหลีกเลี่ยงในกรณีใด?",
+ o:["ผู้สูงอายุที่มีอาการปวดข้อ","ผู้ที่มีประวัติมะเร็งเต้านมและภาวะลิ่มเลือดในหลอดเลือดดำ","ผู้ที่มีโรคเบาหวาน","ผู้ที่มีโรคไตเรื้อรัง"],c:1},
+/* GI */
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Metoclopramide ควรหลีกเลี่ยงในผู้สูงอายุเนื่องจากความเสี่ยงต่อภาวะใด?",
+ o:["ภาวะไตวายเรื้อรัง","ภาวะ Extrapyramidal symptoms (EPS) และ Tardive dyskinesia","ภาวะ Hyperkalemia","ภาวะ Hyponatremia"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Proton pump inhibitors (PPIs) ตาม STOPP criteria ควรหลีกเลี่ยงการใช้นานเกินกี่สัปดาห์ในผู้ป่วยที่มีความเสี่ยงสูง?",
+ o:["4 สัปดาห์","8 สัปดาห์","12 สัปดาห์","24 สัปดาห์"],c:1},
+/* Pain / Musculoskeletal */
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"NSAIDs ชนิดรับประทานในผู้สูงอายุที่จำเป็นต้องใช้ ควรได้รับยากลุ่มใดร่วมด้วยเสมอ?",
+ o:["Anticoagulants","H2 blockers","Proton pump inhibitors (PPIs)","Antacids ชนิดเม็ด"],c:2},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Indomethacin มีลักษณะพิเศษต่างจาก NSAIDs ชนิดอื่นอย่างไร?",
+ o:["ออกฤทธิ์สั้นที่สุด","ทำให้เกิดอาการไม่พึงประสงค์ต่อระบบประสาทได้มากที่สุดเมื่อเทียบกับ NSAIDs ชนิดอื่น","มีฤทธิ์ลดไข้ดีที่สุด","ไม่เกิดอาการไม่พึงประสงค์ต่อระบบทางเดินอาหาร"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Skeletal muscle relaxants เช่น Orphenadrine ควรหลีกเลี่ยงในผู้สูงอายุเนื่องจากเหตุใด?",
+ o:["ยาไม่ออกฤทธิ์ในผู้สูงอายุ","มีฤทธิ์ต้านโคลิเนอร์จิกสูง ผู้สูงอายุส่วนมากมักทนต่อยาไม่ได้ และประสิทธิภาพยังไม่ชัดเจน","ยาทำให้ความดันโลหิตสูง","ยาทำให้ระดับน้ำตาลในเลือดสูง"],c:1},
+/* Respiratory/Misc */
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Anti-muscarinic bronchodilators เช่น Ipratropium, Tiotropium ควรหลีกเลี่ยงในผู้ป่วยที่มีโรคใด?",
+ o:["โรคหัวใจวาย","Narrow angle glaucoma หรือ Bladder outflow obstruction","โรคเบาหวาน","โรคความดันโลหิตสูง"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"ตาม Beers criteria การใช้ Aspirin ขนาดเกินกี่มิลลิกรัมต่อวัน ติดต่อกันเป็นเวลานาน ควรหลีกเลี่ยง?",
+ o:["81 mg","160 mg","325 mg","500 mg"],c:1},
+{sec:"ยาที่ควรหลีกเลี่ยงในผู้สูงอายุ (Beers/STOPP/เกณฑ์ไทย)",
+ q:"Desmopressin ตาม Beers criteria ควรหลีกเลี่ยงเพื่อรักษาอาการใด?",
+ o:["ภาวะเบาหวานจืด","อาการปัสสาวะกลางคืน (Nocturia) หรืออาการปัสสาวะบ่อย เนื่องจากเสี่ยงต่อ Hyponatremia","อาการกักเก็บน้ำในร่างกาย","อาการท้องผูกเรื้อรัง"],c:1},
+];
+
+const MATCH_SETS=[
+{title:"จับคู่ชุดที่ 1: ยากับเหตุผลที่ควรหลีกเลี่ยงในผู้สูงอายุ",
+ left:["Nitrofurantoin","Nifedipine immediate release","Theophylline","Loop diuretics","Colchicine"],
+ right:[
+  "เพิ่มโอกาสการเกิด Pulmonary toxicity, Hepatotoxicity, Peripheral neuropathy โดยเฉพาะเมื่อใช้ระยะยาว และควรหลีกเลี่ยงหาก CrCl < 30 mL/min",
+  "เพิ่มโอกาสการเกิดความดันโลหิตต่ำและกล้ามเนื้อหัวใจขาดเลือด",
+  "ไม่ควรใช้เป็น Monotherapy สำหรับรักษาโรคปอดอุดกั้นเรื้อรัง",
+  "ควรหลีกเลี่ยงเป็นทางเลือกแรกในการรักษาความดันโลหิตสูง และหลีกเลี่ยงใช้รักษา Ankle edema ที่ไม่ได้มาจากหัวใจวาย ตับวาย ไตวาย",
+  "ควรหลีกเลี่ยงเมื่อ eGFR < 10 mL/min/1.73m² เนื่องจากเพิ่มความเสี่ยงต่ออาการไม่พึงประสงค์"
+ ],
+ correct:[0,1,2,3,4]},
+{title:"จับคู่ชุดที่ 2: เกณฑ์/แนวคิดกับคำอธิบายที่ถูกต้อง",
+ left:["START criteria","STOPP criteria","MAI (Medication Appropriateness Index)","Beers criteria 1991","Polypharmacy"],
+ right:[
+  "เกณฑ์ที่ใช้พิจารณาเพื่อเริ่มยาที่ผู้ป่วยควรได้รับแต่ยังไม่มีการสั่งใช้",
+  "เกณฑ์ที่ใช้พิจารณาเพื่อหยุดยาหรือหลีกเลี่ยงการใช้ยาที่อาจก่อให้เกิดโทษมากกว่าประโยชน์",
+  "ตัวอย่างเกณฑ์โดยนัย (Implicit criteria) ที่อาศัยการตัดสินใจของแพทย์หรือเภสัชกร",
+  "Beers criteria ฉบับแรก กำหนดรายการยาที่ควรหลีกเลี่ยง 19 รายการ ระบุรายละเอียดขนาดยา ความถี่ และระยะเวลาการให้",
+  "การได้รับยามากกว่า 5 รายการในขณะเดียวกัน ตามนิยามของ British Geriatrics Society"
+ ],
+ correct:[0,1,2,3,4]},
+];
+
+const ADMIN_PIN="1712";
+const TOTAL=MCQ.length + MATCH_SETS.reduce((s,m)=>s+m.left.length,0);
+
+function shuffle(arr){const a=[...arr.map((_,i)=>i)];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function App(){
+  const [stage,setStage]=useState('name');
+  const [fname,setFname]=useState('');
+  const [lname,setLname]=useState('');
+  const [ptype,setPtype]=useState('');
+  const [mcqAns,setMcqAns]=useState(Array(MCQ.length).fill(null));
+  const [matchAns,setMatchAns]=useState(MATCH_SETS.map(m=>Array(m.left.length).fill('')));
+  const [shuffledRights]=useState(()=>MATCH_SETS.map(m=>{const idx=shuffle(m.right);return idx.map(i=>m.right[i]);}));
+  const [submitted,setSubmitted]=useState(false);
+  const [score,setScore]=useState(0);
+  const [correctCount,setCorrectCount]=useState(0);
+  const [pin,setPin]=useState('');
+  const [pinErr,setPinErr]=useState('');
+  const [allRes,setAllRes]=useState([]);
+  const [loadAdm,setLoadAdm]=useState(false);
+  const [nameErr,setNameErr]=useState('');
+
+  const answered=mcqAns.filter(a=>a!==null).length+matchAns.reduce((s,a)=>s+a.filter(x=>x!=='').length,0);
+
+  const startQuiz=()=>{
+    if(!fname.trim()||!lname.trim()||!ptype){setNameErr('กรุณากรอกชื่อ นามสกุล และเลือกประเภทเภสัชกรให้ครบถ้วน');return;}
+    setNameErr('');setStage('quiz');
+  };
+
+  const selectMCQ=(qi,oi)=>{if(submitted||mcqAns[qi]!==null)return;const n=[...mcqAns];n[qi]=oi;setMcqAns(n);};
+  const selectMatch=(si,li,val)=>{
+    if(submitted)return;
+    const n=matchAns.map((a,i)=>i===si?[...a]:a);n[si][li]=val;setMatchAns(n);
+  };
+
+  const submitQuiz=async()=>{
+    let c=0;
+    MCQ.forEach((q,i)=>{if(mcqAns[i]===q.c)c++;});
+    MATCH_SETS.forEach((m,si)=>{
+      m.left.forEach((_,li)=>{
+        if(matchAns[si][li]===m.right[m.correct[li]])c++;
+      });
+    });
+    const pct=Math.round((c/TOTAL)*1000)/10;
+    setScore(pct);setCorrectCount(c);setSubmitted(true);setStage('result');
+    const rec={name:`${fname.trim()} ${lname.trim()}`,type:ptype,score:pct,correct:c,total:TOTAL,time:new Date().toLocaleString('th-TH')};
+    try{await window.storage.set('qr2:'+Date.now()+'-'+Math.random().toString(36).slice(2,7),JSON.stringify(rec),true);}catch(e){}
+  };
+
+  const openAdmin=()=>{setPin('');setPinErr('');setStage('admin-login');};
+  const checkPin=async()=>{
+    if(pin!==ADMIN_PIN){setPinErr('PIN ไม่ถูกต้อง');return;}
+    setLoadAdm(true);
+    try{
+      const list=await window.storage.list('qr2:',true);
+      const keys=(list&&list.keys)||[];
+      const res=[];
+      for(const k of keys){try{const r=await window.storage.get(k,true);if(r&&r.value)res.push(JSON.parse(r.value));}catch(e){}}
+      res.sort((a,b)=>a.time<b.time?1:-1);
+      setAllRes(res);setStage('admin-view');
+    }catch(e){setPinErr('โหลดข้อมูลไม่สำเร็จ');}
+    setLoadAdm(false);
+  };
+
+  const grade=s=>{if(s>=80)return['A — ยอดเยี่ยม','grade-A'];if(s>=70)return['B — ดีมาก','grade-B'];if(s>=60)return['C — ปานกลาง','grade-C'];return['D — ต้องปรับปรุง','grade-D'];};
+
+  /* sections */
+  const sections=[...new Set(MCQ.map(q=>q.sec))];
+
+  /* ---- RENDER: NAME ---- */
+  if(stage==='name') return (
+    <div>
+      <div className="card">
+        <div className="hdr">
+          <div className="hdr-icon">💊</div>
+          <div>
+            <div className="h1" style={{fontSize:19,fontWeight:800,color:'var(--m)'}}>แบบทดสอบ Geriatric Pharmacotherapy</div>
+            <div className="sub">ตำราเวชศาสตร์ผู้สูงวัย บทที่ 26 หน้า 405–443 | {TOTAL} ข้อ</div>
+          </div>
+        </div>
+        <div className="row2">
+          <div className="field">
+            <label>ชื่อ *</label>
+            <input type="text" value={fname} onChange={e=>setFname(e.target.value)} placeholder="กรอกชื่อ"/>
+          </div>
+          <div className="field">
+            <label>นามสกุล *</label>
+            <input type="text" value={lname} onChange={e=>setLname(e.target.value)} placeholder="กรอกนามสกุล"/>
+          </div>
+        </div>
+        <div className="field">
+          <label>ประเภทเภสัชกร *</label>
+          <select value={ptype} onChange={e=>setPtype(e.target.value)}>
+            <option value="">-- เลือกประเภท --</option>
+            <option value="FULLTIME">เภสัชกร FULLTIME</option>
+            <option value="PART-TIME">เภสัชกร PART-TIME</option>
+          </select>
+        </div>
+        {nameErr && <div className="alert">{nameErr}</div>}
+        <button className="btn" onClick={startQuiz}>เริ่มทำแบบทดสอบ ({TOTAL} ข้อ)</button>
+        <span className="link" onClick={openAdmin}>🔐 Admin</span>
+      </div>
+    </div>
+  );
+
+  /* ---- RENDER: QUIZ ---- */
+  if(stage==='quiz'){
+    const pct=Math.round((answered/TOTAL)*100);
+    let qi=0;
+    return (
+      <div>
+        <div className="card" style={{padding:'18px 20px'}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
+            <span style={{fontSize:14,fontWeight:700,color:'var(--m)'}}>
+              {fname} {lname} <span className={`ft-badge ${ptype==='FULLTIME'?'ft-full':'ft-part'}`}>{ptype}</span>
+            </span>
+            <span style={{fontSize:13,color:'#7a6a5d'}}>{answered}/{TOTAL} ข้อ</span>
+          </div>
+          <div className="prog-txt"><span>ความคืบหน้า</span><span>{pct}%</span></div>
+          <div className="progress-wrap"><div className="progress-bar" style={{width:pct+'%'}}></div></div>
+        </div>
+
+        {sections.map(sec=>{
+          const qs=MCQ.map((q,i)=>({...q,qi:i})).filter(q=>q.sec===sec);
+          return (
+            <div key={sec} className="card">
+              <div className="sect-ttl">📌 {sec}</div>
+              {qs.map(({q,o,c,qi:qIdx})=>(
+                <div className="qblock" key={qIdx}>
+                  <div className="qhead">
+                    <div className="qnum">{qIdx+1}</div>
+                    <div className="qtxt">{q}</div>
+                  </div>
+                  {o.map((opt,oi)=>{
+                    let cls='opt';
+                    if(mcqAns[qIdx]!==null){if(oi===c)cls+=' ok';else if(oi===mcqAns[qIdx])cls+=' ng';}
+                    return(<div key={oi} className={cls} onClick={()=>selectMCQ(qIdx,oi)}><span className="opt-lbl">{String.fromCharCode(65+oi)}.</span><span>{opt}</span></div>);
+                  })}
+                </div>
+              ))}
+            </div>
+          );
+        })}
+
+        {MATCH_SETS.map((m,si)=>(
+          <div key={si} className="card">
+            <div className="sect-ttl">🔗 {m.title}</div>
+            {m.left.map((item,li)=>(
+              <div className="qblock" key={li}>
+                <div className="qhead">
+                  <div className="qnum">{MCQ.length+MATCH_SETS.slice(0,si).reduce((s,x)=>s+x.left.length,0)+li+1}</div>
+                  <div className="qtxt">จับคู่: <strong>{item}</strong></div>
+                </div>
+                {(()=>{const av=matchAns[si][li]!=='';const ok=av&&matchAns[si][li]===MATCH_SETS[si].right[MATCH_SETS[si].correct[li]];return(<div className={`match-row${av?(ok?' ok':' ng'):''}`}><div className="match-L">{item}</div><div className="match-R"><select value={matchAns[si][li]} onChange={e=>selectMatch(si,li,e.target.value)} style={{border:`1.5px solid ${av?(ok?'var(--green)':'var(--red)'):'var(--line)'}`,background:av?(ok?'#e9f7ec':'#fbeae8'):'#fff'}}><option value="">-- เลือกคำตอบ --</option>{shuffledRights[si].map((opt,oi)=><option key={oi} value={opt}>{opt}</option>)}</select>{av&&!ok&&<div style={{fontSize:'12px',color:'var(--green)',marginTop:'4px'}}>✓ เฉลย: {MATCH_SETS[si].right[MATCH_SETS[si].correct[li]]}</div>}</div></div>);})()}
+              </div>
+            ))}
+          </div>
+        ))}
+
+        <div className="card">
+          <button className="btn" disabled={answered<TOTAL} onClick={submitQuiz}>ส่งคำตอบ</button>
+          {answered<TOTAL && <p style={{textAlign:'center',fontSize:12.5,color:'#a87060',marginTop:8}}>ยังตอบไม่ครบ — เหลืออีก {TOTAL-answered} ข้อ</p>}
+        </div>
+      </div>
+    );
+  }
+
+  /* ---- RENDER: RESULT ---- */
+  if(stage==='result'){
+    const [gl,gc]=grade(score);
+    let matchOffset=MCQ.length;
+    return (
+      <div>
+        <div className="card">
+          <div className="result-score">
+            <div className="big-pct">{score}%</div>
+            <div className="big-sub">ตอบถูก <strong>{correctCount}</strong> จาก <strong>{TOTAL}</strong> ข้อ</div>
+            <div style={{marginTop:10}}>
+              <span className={`badge ${gc}`}>{gl}</span>
+              <span className={`ft-badge ${ptype==='FULLTIME'?'ft-full':'ft-part'}`} style={{marginLeft:8}}>{ptype}</span>
+            </div>
+            <div style={{fontSize:13,color:'#7a6a5d',marginTop:8}}>{fname} {lname}</div>
+          </div>
+        </div>
+
+        {sections.map(sec=>{
+          const qs=MCQ.map((q,i)=>({...q,qi:i})).filter(q=>q.sec===sec);
+          return (
+            <div key={sec} className="card">
+              <div className="sect-ttl">📌 {sec}</div>
+              {qs.map(({q,o,c,qi:qIdx})=>(
+                <div className="qblock" key={qIdx}>
+                  <div className="qhead">
+                    <div className="qnum">{qIdx+1}</div>
+                    <div className="qtxt">{q}</div>
+                  </div>
+                  {o.map((opt,oi)=>{
+                    let cls='opt';
+                    if(oi===c)cls+=' ok';
+                    else if(oi===mcqAns[qIdx])cls+=' ng';
+                    return (<div key={oi} className={cls}><span className="opt-lbl">{String.fromCharCode(65+oi)}.</span><span>{opt}</span></div>);
+                  })}
+                </div>
+              ))}
+            </div>
+          );
+        })}
+
+        {MATCH_SETS.map((m,si)=>(
+          <div key={si} className="card">
+            <div className="sect-ttl">🔗 {m.title}</div>
+            {m.left.map((item,li)=>{
+              const isOk=matchAns[si][li]===m.right[m.correct[li]];
+              return (
+                <div className="qblock" key={li}>
+                  <div className="qhead">
+                    <div className="qnum">{matchOffset+MATCH_SETS.slice(0,si).reduce((s,x)=>s+x.left.length,0)+li+1}</div>
+                    <div className="qtxt">{item}</div>
+                  </div>
+                  <div className={`match-row ${isOk?'ok':'ng'}`}>
+                    <div className="match-L">{item}</div>
+                    <div className="match-R" style={{flex:2,padding:'10px 12px',border:`1.5px solid ${isOk?'var(--green)':'var(--red)'}`,borderRadius:8,background:isOk?'#e9f7ec':'#fbeae8',fontSize:14}}>
+                      {matchAns[si][li]||'(ไม่ได้ตอบ)'}
+                      {!isOk&&<div style={{fontSize:12,color:'var(--green)',marginTop:5}}>✓ เฉลย: {m.right[m.correct[li]]}</div>}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+        <div className="card" style={{textAlign:'center',fontSize:13,color:'#7a6a5d'}}>คะแนนถูกบันทึกแล้ว • ผู้ดูแลระบบสามารถตรวจสอบได้ด้วย PIN</div>
+      </div>
+    );
+  }
+
+  /* ---- RENDER: ADMIN LOGIN ---- */
+  if(stage==='admin-login') return (
+    <div className="card">
+      <div className="hdr"><div className="hdr-icon">🔐</div><div><div style={{fontSize:17,fontWeight:800,color:'var(--m)'}}>Admin Login</div><div className="sub">กรอก PIN เพื่อดูคะแนนทั้งหมด</div></div></div>
+      <div className="field"><label>PIN</label><input type="password" value={pin} onChange={e=>setPin(e.target.value)} placeholder="กรอก PIN"/></div>
+      {pinErr&&<div className="alert">{pinErr}</div>}
+      <div style={{display:'flex',gap:10}}>
+        <button className="btn" onClick={checkPin} disabled={loadAdm}>{loadAdm?'กำลังโหลด...':'ยืนยัน'}</button>
+        <button className="btn btn-sec" onClick={()=>setStage('name')}>กลับ</button>
+      </div>
+    </div>
+  );
+
+  /* ---- RENDER: ADMIN VIEW ---- */
+  if(stage==='admin-view'){
+    const ft=allRes.filter(r=>r.type==='FULLTIME');
+    const pt=allRes.filter(r=>r.type==='PART-TIME');
+    const avg=arr=>arr.length?Math.round(arr.reduce((s,r)=>s+r.score,0)/arr.length*10)/10:'-';
+    return (
+      <div>
+        <div className="card">
+          <div className="hdr"><div className="hdr-icon">📊</div><div><div style={{fontSize:17,fontWeight:800,color:'var(--m)'}}>ผลคะแนนผู้เข้าทดสอบทั้งหมด</div><div className="sub">รวม {allRes.length} รายการ | FULLTIME {ft.length} คน avg {avg(ft)}% | PART-TIME {pt.length} คน avg {avg(pt)}%</div></div></div>
+          <table>
+            <thead><tr><th>#</th><th>ชื่อ-นามสกุล</th><th>ประเภท</th><th>คะแนน (%)</th><th>ถูก/ทั้งหมด</th><th>วันเวลา</th></tr></thead>
+            <tbody>
+              {allRes.length===0&&<tr><td colSpan="6" style={{textAlign:'center',color:'#999',padding:16}}>ยังไม่มีข้อมูล</td></tr>}
+              {allRes.map((r,i)=>(
+                <tr key={i}>
+                  <td>{i+1}</td><td>{r.name}</td>
+                  <td><span className={`ft-badge ${r.type==='FULLTIME'?'ft-full':'ft-part'}`}>{r.type||'-'}</span></td>
+                  <td><strong>{r.score}</strong></td><td>{r.correct}/{r.total}</td><td>{r.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button className="btn btn-sec" style={{marginTop:16}} onClick={()=>setStage('name')}>กลับหน้าหลัก</button>
+        </div>
+      </div>
+    );
+  }
+  return null;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
